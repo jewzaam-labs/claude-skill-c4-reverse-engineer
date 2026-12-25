@@ -3,12 +3,12 @@
 """Count non-test, non-generated source lines per language.
 
 Feeds the Phase 1 tier decision in the c4-reverse-engineer skill. Tier boundaries:
-    < 3,000  → small  (direct reads only)
-    3k–15k   → medium (hybrid, 2 subagents)
-    > 15,000 → large  (3 subagents)
+    < 3,000  -> small  (direct reads only)
+    3k-15k   -> medium (hybrid, 2 subagents)
+    > 15,000 -> large  (3 subagents)
 
 Usage:
-    python -m scripts.count_source_lines [root]
+    scripts/count_source_lines.py [root]
 
 Defaults to the current working directory. Prints a per-language breakdown and the total,
 then recommends a tier.
@@ -20,7 +20,7 @@ import argparse
 import sys
 from pathlib import Path
 
-# Maps language name → set of file extensions.
+# Maps language name -> set of file extensions.
 LANGUAGE_EXTENSIONS: dict[str, set[str]] = {
     "Python": {".py"},
     "TypeScript": {".ts", ".tsx"},

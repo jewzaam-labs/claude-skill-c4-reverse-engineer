@@ -25,7 +25,7 @@ Limitations:
       False positives are cheap to dismiss during Phase 3 verification.
 
 Usage:
-    python -m scripts.find_external_calls [root]
+    scripts/find_external_calls.py [root] [--group] [--include-tests]
 """
 
 from __future__ import annotations
@@ -153,6 +153,21 @@ def walk(root: Path):
                 yield path
 
 
+def _print_grouped(by_category: dict[str, list[tuple[Path, int, str]]]) -> None:
+    for label in sorted(by_category, key=lambda k: -len(by_category[k])):
+        entries = by_category[label]
+        print(f"\n## {label}  ({len(entries)})")
+        for rel, lineno, text in entries:
+            print(f"  {rel}:{lineno}: {text.strip()[:120]}")
+
+
+def _print_summary(by_category: dict[str, list[tuple[Path, int, str]]], total: int) -> None:
+    print()
+    print(f"{total} external call site(s) found")
+    for label in sorted(by_category, key=lambda k: -len(by_category[k])):
+        print(f"  {len(by_category[label]):>4}  {label}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", nargs="?", default=".", help="Project root (default: cwd)")
@@ -190,17 +205,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{rel}:{lineno}: [{label}] {text.strip()[:120]}")
 
     if args.group:
-        for label in sorted(by_category, key=lambda k: -len(by_category[k])):
-            entries = by_category[label]
-            print(f"\n## {label}  ({len(entries)})")
-            for rel, lineno, text in entries:
-                print(f"  {rel}:{lineno}: {text.strip()[:120]}")
-
-    print()
-    print(f"{total} external call site(s) found")
-    if by_category:
-        for label in sorted(by_category, key=lambda k: -len(by_category[k])):
-            print(f"  {len(by_category[label]):>4}  {label}")
+        _print_grouped(by_category)
+    _print_summary(by_category, total)
     return 0
 
 
