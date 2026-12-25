@@ -19,6 +19,18 @@ scripts/              # Deterministic helper scripts
   find_platform_conditionals.py  # Phase 3 platform conditional inventory
 ```
 
+## Documentation
+
+- [SKILL.md](SKILL.md): skill definition and workflow
+- [references/subagent-prompts.md](references/subagent-prompts.md)
+- [references/verification-templates.md](references/verification-templates.md)
+- [references/review-format.md](references/review-format.md)
+- [references/failure-modes.md](references/failure-modes.md)
+- [references/example-output.md](references/example-output.md)
+- [README.md](README.md): overview and installation
+
+Every content file must stay reachable from this file and README.md through markdown links.
+
 ## Development
 
 - Scripts are standalone Python 3 with no dependencies beyond the standard library

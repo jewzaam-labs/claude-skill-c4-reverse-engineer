@@ -44,3 +44,13 @@ All scripts are standalone Python 3 (stdlib only, no dependencies).
 ./scripts/find_external_calls.py /path/to/project --group
 ./scripts/find_platform_conditionals.py /path/to/project
 ```
+
+## Documentation
+
+- [SKILL.md](SKILL.md): skill definition and workflow
+- [references/subagent-prompts.md](references/subagent-prompts.md)
+- [references/verification-templates.md](references/verification-templates.md)
+- [references/review-format.md](references/review-format.md)
+- [references/failure-modes.md](references/failure-modes.md)
+- [references/example-output.md](references/example-output.md)
+- [CLAUDE.md](CLAUDE.md): project structure and development notes
